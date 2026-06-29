@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "X List Monitor",
-  "version": "1.0",
-  "description": "Monitors your X-pro tab group and badges lists when new tweets appear.",
+  "version": "2.0",
+  "description": "Monitors your X list tabs and marks the ones with new tweets — one reload at a time.",
 
   "permissions": [
     "tabs",
@@ -13,8 +13,7 @@
   ],
 
   "host_permissions": [
-    "https://x.com/*",
-    "https://twitter.com/*"
+    "https://x.com/*"
   ],
 
   "background": {
@@ -23,7 +22,7 @@
 
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "matches": ["https://x.com/*"],
       "js": ["content/tweet-reader.js"],
       "run_at": "document_idle"
     }

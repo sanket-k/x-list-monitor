@@ -7,52 +7,132 @@
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-  <!-- Header -->
+
+  <!-- ── Header ──────────────────────────────── -->
   <header class="header">
     <div class="header-left">
       <div class="logo">𝕏</div>
       <div class="header-text">
         <h1 class="title">List Monitor</h1>
-        <p class="subtitle" id="group-subtitle">X-pro group</p>
+        <p class="subtitle" id="subtitle">Scanning…</p>
       </div>
     </div>
-    <div class="status-dot" id="status-indicator" title="Extension active"></div>
+    <div class="header-actions">
+      <button
+        id="settings-btn"
+        class="icon-btn"
+        aria-label="Settings"
+        aria-expanded="false"
+        aria-controls="settings-panel"
+        title="Settings"
+      >
+        <!-- Gear icon (inline SVG, no file dependency) -->
+        <svg class="gear-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 0 1-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 0 1 .947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 0 1 2.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 0 1 2.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 0 1 .947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 0 1-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 0 1-2.287-.947zM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd" />
+        </svg>
+      </button>
+      <div class="status-dot" id="status-dot" title="Extension active"></div>
+    </div>
   </header>
 
-  <!-- Group missing warning -->
-  <div class="warning" id="group-warning" hidden>
-    <span class="warning-icon">⚠️</span>
-    <span>No tab group named <strong>"X-pro"</strong> found.<br>Create it in Brave and reopen this popup.</span>
-  </div>
+  <!-- ── Settings panel (collapsible) ─────────── -->
+  <section
+    id="settings-panel"
+    class="settings-panel"
+    aria-label="Extension settings"
+  >
+    <div class="settings-inner">
 
-  <!-- Tab list -->
-  <section class="tab-list" id="tab-list">
-    <div class="empty-state" id="empty-state" hidden>
-      No X tabs found in the X-pro group yet.
-    </div>
+      <div class="settings-group-label">Settings</div>
+
+      <!-- Refresh interval -->
+      <div class="setting-item">
+        <div class="setting-item-meta">
+          <span class="setting-item-label">Refresh interval</span>
+          <span class="setting-item-hint">Min 1 min (Chrome limit)</span>
+        </div>
+        <div class="num-control">
+          <input
+            id="interval-input"
+            class="num-input"
+            type="number"
+            min="1"
+            max="60"
+            value="3"
+            aria-label="Refresh interval in minutes"
+          />
+          <span class="unit-label">min</span>
+        </div>
+      </div>
+
+      <!-- Tab group scope -->
+      <div class="setting-item">
+        <div class="setting-item-meta">
+          <label class="setting-item-label" for="group-input">Tab group scope</label>
+          <span class="setting-item-hint">Blank = all list tabs</span>
+        </div>
+        <input
+          id="group-input"
+          class="text-input"
+          type="text"
+          placeholder="e.g. X-pro"
+          maxlength="40"
+          aria-label="Tab group name filter"
+        />
+      </div>
+
+      <!-- Notifications -->
+      <div class="setting-item">
+        <span class="setting-item-label">Desktop notifications</span>
+        <button
+          id="notif-toggle"
+          class="toggle-btn"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle desktop notifications"
+        >
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span id="notif-text" class="toggle-text">OFF</span>
+        </button>
+      </div>
+
+      <!-- Skip active tab -->
+      <div class="setting-item">
+        <div class="setting-item-meta">
+          <span class="setting-item-label">Skip active tab</span>
+          <span class="setting-item-hint">Avoids mid-read reloads</span>
+        </div>
+        <button
+          id="skip-toggle"
+          class="toggle-btn"
+          role="switch"
+          aria-checked="true"
+          aria-label="Skip the currently active tab"
+        >
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span id="skip-text" class="toggle-text">ON</span>
+        </button>
+      </div>
+
+    </div><!-- /settings-inner -->
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <!-- Notification toggle -->
-    <div class="toggle-row">
-      <div class="toggle-label">
-        <span class="toggle-icon">🔔</span>
-        <span>Notifications</span>
-      </div>
-      <button class="toggle-btn" id="notif-toggle" aria-label="Toggle notifications" role="switch" aria-checked="false">
-        <span class="toggle-track">
-          <span class="toggle-thumb"></span>
-        </span>
-        <span class="toggle-state-text" id="toggle-state-text">OFF</span>
-      </button>
-    </div>
+  <!-- ── Tab list ──────────────────────────────── -->
+  <section class="tab-list" id="tab-list" aria-label="Monitored lists">
+    <!-- rows injected by popup.js -->
+  </section>
 
-    <!-- Next refresh countdown -->
-    <div class="countdown-row">
-      <span class="countdown-label">Next refresh</span>
-      <span class="countdown-value" id="countdown">—</span>
-    </div>
+  <p class="empty-state" id="empty-state" hidden>
+    No monitored tabs found.<br>
+    Open a list (<code>x.com/i/lists/…</code>),
+    community (<code>x.com/i/communities/…</code>),<br>
+    or search-list (<code>x.com/search?q=list:…</code>).
+  </p>
+
+  <!-- ── Footer: countdown only ───────────────── -->
+  <footer class="footer">
+    <span class="countdown-label">Next refresh</span>
+    <span id="countdown" class="countdown-value">—</span>
   </footer>
 
   <script src="popup.js"></script>
