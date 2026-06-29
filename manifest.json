@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "X List Monitor",
+  "version": "1.0",
+  "description": "Monitors your X-pro tab group and badges lists when new tweets appear.",
+
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content/tweet-reader.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "X List Monitor"
+  }
+}

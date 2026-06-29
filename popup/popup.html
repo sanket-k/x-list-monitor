@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X List Monitor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">𝕏</div>
+      <div class="header-text">
+        <h1 class="title">List Monitor</h1>
+        <p class="subtitle" id="group-subtitle">X-pro group</p>
+      </div>
+    </div>
+    <div class="status-dot" id="status-indicator" title="Extension active"></div>
+  </header>
+
+  <!-- Group missing warning -->
+  <div class="warning" id="group-warning" hidden>
+    <span class="warning-icon">⚠️</span>
+    <span>No tab group named <strong>"X-pro"</strong> found.<br>Create it in Brave and reopen this popup.</span>
+  </div>
+
+  <!-- Tab list -->
+  <section class="tab-list" id="tab-list">
+    <div class="empty-state" id="empty-state" hidden>
+      No X tabs found in the X-pro group yet.
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <!-- Notification toggle -->
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span class="toggle-icon">🔔</span>
+        <span>Notifications</span>
+      </div>
+      <button class="toggle-btn" id="notif-toggle" aria-label="Toggle notifications" role="switch" aria-checked="false">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+        <span class="toggle-state-text" id="toggle-state-text">OFF</span>
+      </button>
+    </div>
+
+    <!-- Next refresh countdown -->
+    <div class="countdown-row">
+      <span class="countdown-label">Next refresh</span>
+      <span class="countdown-value" id="countdown">—</span>
+    </div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
